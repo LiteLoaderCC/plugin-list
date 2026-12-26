@@ -98,3 +98,7 @@ The [checker](scripts/check.mjs) validates the list and reads plugin files throu
 ## License
 
 [AGPL-3.0](LICENSE) covers this directory. Each plugin has its own license.
+
+---
+
+<p align="center"><strong>Community links</strong> · <a href="https://linux.do/">LINUX DO</a></p>
