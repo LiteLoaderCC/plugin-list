@@ -1,8 +1,14 @@
 [
   {
+    "id": "anti-check",
+    "repo": "LiteLoaderCC/LiteloaderCC-AntiCheck",
+    "version": "1.7.4",
+    "commit": "c36880e8214402dc22d1e048c644bcbb174a76eb"
+  },
+  {
     "id": "network-inspector",
-    "repo": "LiteLoaderCC/LiteloaderCC-network-inspector",
-    "version": "1.2.0",
-    "commit": "ebad5b0e4836bebd2b95cfd44267f74e4b955470"
+    "repo": "LiteLoaderCC/LiteloaderCC-NetworkInspector",
+    "version": "1.2.2",
+    "commit": "b929ce492364a68bb60ba8a0f07c0e94a413859c"
   }
 ]

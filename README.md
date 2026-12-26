@@ -1,48 +1,48 @@
-<h1 align="center">LiteLoaderCC Plugin Directory</h1>
+<h1 align="center">LiteLoaderCC 插件列表</h1>
 
-<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
-
-<p align="center">
-  <img src="assets/catalog.svg" width="180" height="180" alt="LiteLoaderCC Plugin Directory">
-</p>
-
-<p align="center"><strong>Find a plugin, check the exact version, or share one you built.</strong></p>
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <a href="#browse-plugins">Browse</a> ·
-  <a href="#install-a-plugin">Install</a> ·
-  <a href="#submit-a-plugin">Submit</a> ·
-  <a href="#update-a-plugin">Update</a> ·
-  <a href="#run-the-checks">Check locally</a> ·
-  <a href="#license">License</a>
+  <img src="assets/catalog.svg" width="180" height="180" alt="LiteLoaderCC 插件列表">
 </p>
 
-## Browse plugins
+<p align="center"><strong>找插件、核对版本，或者分享你写的插件。</strong></p>
 
-Open **[`plugins.json`](plugins.json)** for the full list of [LiteLoaderCC](https://github.com/LiteLoaderCC/LiteloaderCC) plugins. The code stays in each author's repository. The directory points to a specific version and Git commit, so you can see exactly which files a listing refers to.
+<p align="center">
+  <a href="#浏览插件">浏览插件</a> ·
+  <a href="#安装插件">安装插件</a> ·
+  <a href="#提交插件">提交插件</a> ·
+  <a href="#更新插件">更新插件</a> ·
+  <a href="#本地检查">本地检查</a> ·
+  <a href="#许可证">许可证</a>
+</p>
 
-Repositories owned by the [LiteLoaderCC organization](https://github.com/LiteLoaderCC) are maintained by this project. Other plugins are maintained by their authors. “Official” here means LiteLoaderCC, not Anthropic.
+## 浏览插件
+
+打开 **[`plugins.json`](plugins.json)** 就能看到已收录的 [LiteLoaderCC](https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/README.md) 插件。代码保留在作者自己的仓库里。列表记录了具体版本和 Git 提交编号，方便你核对下载的是哪一份代码。
+
+仓库归 [LiteLoaderCC 组织](https://github.com/LiteLoaderCC) 所有的是官方插件，由本项目维护。其他插件由各自的作者维护。这里的“官方”指 LiteLoaderCC，与 Anthropic 无关。
 
 > [!WARNING]
-> Plugin code in the main process runs without a sandbox. It can read and write files and access conversations in Claude. Automated checks and code review cannot guarantee safety. Install only plugins you trust.
+> 插件的主进程代码没有沙箱，能读写你的文件，也能看到 Claude 里的对话。自动检查和代码审核不能保证安全，请只安装你信任的插件。
 
-## Install a plugin
+## 安装插件
 
-Installation is manual. With LiteLoaderCC already installed:
+目前需要手动安装。装好 LiteLoaderCC 后：
 
-1. Find the plugin in [`plugins.json`](plugins.json). Use its `repo` and `commit` to download `https://github.com/<repo>/archive/<commit>.zip`. The default branch may contain newer, unreviewed changes.
-2. Unzip the archive. If the entry specifies a `path`, open that subfolder. Copy the folder containing `plugin.json` into the plugins directory below. You should end up with `plugins/<plugin-folder>/plugin.json`.
-3. Quit Claude completely and reopen it. Check the plugin list in the LiteLoaderCC panel.
+1. 在 [`plugins.json`](plugins.json) 里找到插件，把它的 `repo` 和 `commit` 填进 `https://github.com/<repo>/archive/<commit>.zip`，下载对应版本。默认分支可能已经有了未经审核的新改动。
+2. 解压。如果条目带有 `path`，先进入指定的子目录。把包含 `plugin.json` 的文件夹放进下表的插件目录，确认目录结构为 `plugins/<插件文件夹>/plugin.json`。
+3. 完全退出 Claude 再重新打开，到 LiteLoaderCC 面板里查看插件列表。
 
-| Platform | Default plugins directory |
+| 系统 | 默认插件目录 |
 | --- | --- |
 | Windows | `%APPDATA%\LiteLoaderCC\plugins\` |
 | macOS | `~/Library/Application Support/LiteLoaderCC/plugins/` |
 
-## Submit a plugin
+## 提交插件
 
-1. Follow the [plugin development guide](https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/loader/plugin-host/README.md) and publish your plugin in a public GitHub repository. Its name must start with `LiteloaderCC-`, including that exact capitalization. See [`network-inspector`](https://github.com/LiteLoaderCC/LiteloaderCC-network-inspector) for an example.
-2. Fork this directory and add an entry to the array in [`plugins.json`](plugins.json). Sort by `id`, use two spaces for indentation, and end the file with a single line break. Replace the example values:
+1. 按照[插件开发文档](https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/loader/plugin-host/README.md)写好插件，推送到 GitHub 公开仓库。仓库名必须以 `LiteloaderCC-` 开头，注意大小写。可以参考 [`network-inspector`](https://github.com/LiteLoaderCC/LiteloaderCC-NetworkInspector/blob/main/README.md)。
+2. Fork 本仓库，在 [`plugins.json`](plugins.json) 数组里加一项。按 `id` 排序，用两个空格缩进，文件末尾保留一个换行。把示例中的值替换为你自己的信息：
 
    ```json
    {
@@ -53,48 +53,48 @@ Installation is manual. With LiteLoaderCC already installed:
    }
    ```
 
-3. [Run the checks](#run-the-checks) and open a pull request. Submit only your own plugin or one you have permission to list. After the checks pass, a maintainer reviews the code before merging.
+3. [在本地检查](#本地检查)后提交 PR。请只提交自己的插件或已获作者授权的插件。自动检查通过后，维护者会在合并前审核代码。
 
-### Entry fields
+### 字段说明
 
-All values are strings. The directory reads the display name and description from `plugin.json`. Only the repository name needs the `LiteloaderCC-` prefix.
+所有字段的值都是字符串。名称和简介直接取自 `plugin.json`，不用在列表里填写。只有仓库名需要 `LiteloaderCC-` 前缀。
 
-| Field | Required | What to enter |
+| 字段 | 必需 | 说明 |
 | --- | --- | --- |
-| `id` | Yes | Match `plugin.json`. Start with a lowercase letter or digit. After that, lowercase letters, digits, dots, underscores and hyphens are allowed. Avoid existing and reserved IDs. |
-| `repo` | Yes | GitHub owner and repository, e.g. `your-name/LiteloaderCC-my-plugin`. |
-| `version` | Yes | Match `plugin.json`, e.g. `1.2.3` or `1.2.3-beta.1`. |
-| `commit` | Yes | Full 40-character lowercase commit ID from `git rev-parse HEAD` in the plugin repository. The commit must be on a branch or tag of that repository. |
-| `path` | No | Relative directory containing `plugin.json`, e.g. `packages/my-plugin`. Omit for a plugin at the repository root. |
+| `id` | 是 | 与 `plugin.json` 一致。首字符为小写字母或数字，其余字符可用小写字母、数字、点、下划线和连字符。不能与已有插件或保留 ID 重复。 |
+| `repo` | 是 | GitHub 仓库，格式为 `作者/LiteloaderCC-插件名`。 |
+| `version` | 是 | 与 `plugin.json` 一致，例如 `1.2.3` 或 `1.2.3-beta.1`。 |
+| `commit` | 是 | 在插件仓库运行 `git rev-parse HEAD` 得到的完整 40 位小写提交编号。该提交须属于仓库的某个分支或标签。 |
+| `path` | 否 | 包含 `plugin.json` 的相对目录，例如 `packages/my-plugin`。插件位于仓库根目录时省略。 |
 
-### Listing requirements
+### 收录要求
 
-- Include a license file such as `LICENSE` and a README explaining what the plugin does and what data it reads, stores or sends.
-- Give `plugin.json` a nonempty `name` and `description`. Include at least one entry point (`main` or `renderer`) and commit every referenced script inside the plugin directory.
-- Keep the code readable. No obfuscation or downloading and executing extra code at runtime. If a build is required, commit both the source and the build output.
-- Do not steal credentials or conversations, or impersonate Anthropic or anyone else.
-- Keep each plugin within **20 MiB and 2,000 files**. No submodules or symbolic links.
+- 提供许可证文件（如 `LICENSE`），在 README 中说明插件的用途，以及会读取、保存或发送哪些数据。
+- `plugin.json` 里的 `name` 和 `description` 不能为空。至少声明一个入口（`main` 或 `renderer`），并将引用的脚本提交到插件目录内。
+- 代码可读，不混淆，不在运行时下载并执行其他代码。需要构建的插件，请同时提交源代码和构建产物。
+- 不窃取凭据或对话内容，不冒充 Anthropic 或其他人。
+- 每个插件不超过 **20 MiB、2,000 个文件**，不含子模块或符号链接。
 
-Found a problem with a listed plugin? [Open an issue](https://github.com/LiteLoaderCC/plugin-list/issues). Maintainers remove confirmed problem entries.
+发现有问题的插件，请[提交 issue](https://github.com/LiteLoaderCC/plugin-list/issues)。确认后，维护者会将其从列表中移除。
 
-## Update a plugin
+## 更新插件
 
-Publish the new version in the plugin repository, then open a pull request updating **both** `version` and `commit`. A new commit requires a higher version. A branch or tag can move; the commit ID pins the listing to the code reviewed for that release.
+先发布新版，再提一个 PR，同时修改 **`version` 和 `commit`**。换用新的提交编号时，版本号也要提高。分支和标签可以改指其他代码，而提交编号能把收录版本固定在审核过的那份代码上。
 
-## Run the checks
+## 本地检查
 
-Run these commands from the root of this repository. You need Node.js and Git, but no extra packages.
+在插件列表仓库根目录运行以下命令。需要 Node.js 和 Git，不用安装依赖。
 
 ```bash
-# Check the entire directory
+# 检查全部插件
 node scripts/check.mjs
 
-# Check only plugins added or changed since origin/main
+# 只检查相对 origin/main 新增或变更的插件
 node scripts/check.mjs origin/main
 ```
 
-The [checker](scripts/check.mjs) validates the list and reads plugin files through Git. It does not execute plugin code. Checking a plugin repository requires network access to GitHub.
+[检查脚本](scripts/check.mjs)会校验列表格式，并通过 Git 读取插件文件，不会执行插件代码。检查插件仓库时需要能访问 GitHub。
 
-## License
+## 许可证
 
-[AGPL-3.0](LICENSE) covers this directory. Each plugin has its own license.
+本仓库以 [AGPL-3.0](LICENSE) 发布。各插件使用自己的许可证。
