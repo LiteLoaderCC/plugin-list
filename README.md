@@ -97,7 +97,7 @@ node scripts/check.mjs origin/main
 
 ## 许可证
 
-本仓库以 [AGPL-3.0](LICENSE) 发布。各插件使用自己的许可证。
+本仓库以 [AGPL-3.0 + No-Claude Addendum](LICENSE) 发布。各插件使用自己的许可证。
 
 ---
 

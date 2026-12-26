@@ -97,7 +97,7 @@ The [checker](scripts/check.mjs) validates the list and reads plugin files throu
 
 ## License
 
-[AGPL-3.0](LICENSE) covers this directory. Each plugin has its own license.
+[AGPL-3.0 + No-Claude Addendum](LICENSE) covers this directory. Each plugin has its own license.
 
 ---
 
